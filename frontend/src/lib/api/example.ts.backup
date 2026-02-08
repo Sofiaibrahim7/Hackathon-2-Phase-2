@@ -1,0 +1,68 @@
+// Example usage of the API service layer
+import { authService, todoService } from '@/lib/api';
+import { LoginCredentials } from '@/types/auth';
+import { TodoCreate } from '@/types/todo';
+
+// Example function demonstrating login and todo operations
+export const exampleApiUsage = async () => {
+  try {
+    // Login to get auth token
+    const credentials: LoginCredentials = {
+      username: 'testuser',
+      password: 'testpassword'
+    };
+
+    const loginResponse = await authService.login(credentials);
+    console.log('Login successful:', loginResponse);
+
+    // Create a new todo
+    const newTodo: TodoCreate = {
+      title: 'Sample Todo',
+      description: 'This is a sample todo created via API service'
+    };
+
+    const createdTodo = await todoService.create(newTodo);
+    console.log('Todo created:', createdTodo);
+
+    // Get all todos
+    const todos = await todoService.getAll();
+    console.log('All todos:', todos);
+
+    // Update a todo
+    if (todos.todos.length > 0) {
+      const updatedTodo = await todoService.update(todos.todos[0].id, {
+        is_completed: true
+      });
+      console.log('Todo updated:', updatedTodo);
+    }
+
+    // Get a specific todo
+    if (todos.todos.length > 0) {
+      const specificTodo = await todoService.getById(todos.todos[0].id);
+      console.log('Specific todo:', specificTodo);
+    }
+
+    // Delete a todo (uncomment to actually delete)
+    // if (todos.todos.length > 1) {
+    //   const deleteResult = await todoService.delete(todos.todos[1].id);
+    //   console.log('Todo deleted:', deleteResult);
+    // }
+
+  } catch (error) {
+    console.error('API error:', error);
+  }
+};
+
+// Example of how to handle token validation on app startup
+export const initializeApp = async () => {
+  try {
+    // Validate existing token on app startup
+    const user = await authService.validateToken();
+    console.log('User authenticated:', user);
+    return user;
+  } catch (error) {
+    console.log('User not authenticated or token expired');
+    // User will be redirected to login by the interceptor
+    return null;
+  }
+};

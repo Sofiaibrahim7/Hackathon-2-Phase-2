@@ -1,0 +1,19 @@
+{
+  "name": "todo-app-fullstack",
+  "version": "1.0.0",
+  "description": "Fullstack Todo Application with Express and Next.js",
+  "scripts": {
+    "dev": "npm run dev:both",
+    "dev:frontend": "cd frontend && npm run dev",
+    "dev:backend": "cd backend && npm run dev",
+    "dev:both": "concurrently \"npm run dev:frontend\" \"npm run dev:backend\"",
+    "install:all": "npm install && cd frontend && npm install && cd ../backend && npm install",
+    "build": "cd frontend && npm run build"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.4.24",
+    "concurrently": "^8.2.2",
+    "postcss": "^8.5.6",
+    "tailwindcss": "^4.1.18"
+  }
+}

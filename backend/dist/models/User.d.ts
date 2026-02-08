@@ -1,0 +1,11 @@
+export interface User {
+    id: string;
+    username: string;
+    email: string;
+    password_hash: string;
+    created_at: string;
+    updated_at: string;
+    is_active: boolean;
+}
+export declare const usersDb: User[];
+//# sourceMappingURL=User.d.ts.map

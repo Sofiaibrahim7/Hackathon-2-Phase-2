@@ -1,0 +1,20 @@
+{
+  "name": "phase2-todo-app",
+  "version": "1.0.0",
+  "description": "A complete todo application with Next.js frontend and FastAPI backend",
+  "scripts": {
+    "dev": "concurrently \"npm run backend\" \"npm run frontend\"",
+    "backend": "cd backend && python run_server.py",
+    "frontend": "cd frontend && npm run dev",
+    "install-all": "npm install && cd frontend && npm install && cd ../backend && pip install -r requirements.txt",
+    "start": "concurrently \"npm run start-backend\" \"npm run start-frontend\"",
+    "start-backend": "cd backend && python run_server.py",
+    "start-frontend": "cd frontend && npm run start"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0"
+  },
+  "keywords": ["todo", "nextjs", "fastapi", "authentication"],
+  "author": "Phase2 Todo App",
+  "license": "MIT"
+}
